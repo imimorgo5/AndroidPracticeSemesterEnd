@@ -3,6 +3,7 @@ package ru.urfu.android.practice_semester_end.di
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
+import ru.urfu.android.practice_semester_end.presentation.SettingsViewModel
 import ru.urfu.android.practice_semester_end.events.api.EventSummary
 import ru.urfu.android.practice_semester_end.events.api.GetEventSummaries
 import ru.urfu.android.practice_semester_end.events.impl.domain.usecase.GetEventsUseCase
@@ -23,5 +24,6 @@ val viewModelModule = module {
     single { AddNoteUseCase(get()) }
     viewModelOf(::EventsViewModel)
     viewModelOf(::NotesViewModel)
+    viewModelOf(::SettingsViewModel)
     viewModel { (route: AddNoteRoute) -> AddNoteViewModel(get(), get(), get(), route.event) }
 }

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Create
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -14,6 +15,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import ru.urfu.android.practice_semester_end.R
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
@@ -29,8 +32,14 @@ import ru.urfu.android.practice_semester_end.notes.impl.presentation.NotesScreen
 import ru.urfu.android.practice_semester_end.notes.impl.presentation.navigation.AddNoteRoute
 import ru.urfu.android.practice_semester_end.notes.impl.presentation.navigation.NotesRoute
 
+private data object SettingsRoute : Route
+
 @Composable
-fun MainScreen(navigator: Navigator = koinInject()) {
+fun MainScreen(
+    darkTheme: Boolean,
+    onThemeChange: (Boolean) -> Unit,
+    navigator: Navigator = koinInject(),
+) {
     val dialogSceneStrategy = remember { DialogSceneStrategy<Route>() }
 
     Scaffold(
@@ -48,6 +57,12 @@ fun MainScreen(navigator: Navigator = koinInject()) {
                     onClick = { if (current != NotesRoute) navigator.goTo(NotesRoute) },
                     icon = { Icon(Icons.Default.Create, contentDescription = null) },
                     label = { Text("Заметки") },
+                )
+                NavigationBarItem(
+                    selected = current == SettingsRoute,
+                    onClick = { if (current != SettingsRoute) navigator.goTo(SettingsRoute) },
+                    icon = { Icon(Icons.Default.Settings, contentDescription = null) },
+                    label = { Text(stringResource(R.string.settings_title)) },
                 )
             }
         },
@@ -71,6 +86,9 @@ fun MainScreen(navigator: Navigator = koinInject()) {
                     }
                     entry<NotesRoute> {
                         NotesScreen()
+                    }
+                    entry<SettingsRoute> {
+                        SettingsScreen(darkTheme = darkTheme, onThemeChange = onThemeChange)
                     }
                     entry<AddNoteRoute>(
                         metadata = DialogSceneStrategy.dialog(),

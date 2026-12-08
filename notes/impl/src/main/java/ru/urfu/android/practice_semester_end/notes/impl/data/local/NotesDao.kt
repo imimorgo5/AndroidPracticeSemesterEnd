@@ -10,6 +10,9 @@ interface NotesDao {
     @Query("SELECT * FROM notes ORDER BY id DESC")
     fun getAll(): Flow<List<NoteEntity>>
 
+    @Query("DELETE FROM notes")
+    suspend fun deleteAll()
+
     @Insert
     suspend fun insert(note: NoteEntity)
 }

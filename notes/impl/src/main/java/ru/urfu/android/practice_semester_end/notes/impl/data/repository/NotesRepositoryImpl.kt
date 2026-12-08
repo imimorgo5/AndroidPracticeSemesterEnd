@@ -7,6 +7,8 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import ru.urfu.android.practice_semester_end.events.api.EventSummary
 import ru.urfu.android.practice_semester_end.notes.impl.data.local.NoteEntity
@@ -24,14 +26,25 @@ class NotesRepositoryImpl(
     private val context: Context,
 ) : NotesRepository {
 
+    private val writes = Mutex()
+
+    override suspend fun deleteAll() = writes.withLock {
+        withContext(Dispatchers.IO + NonCancellable) {
+            dao.deleteAll()
+            if (!File(context.filesDir, PHOTO_DIRECTORY).deleteRecursively()) {
+                throw IOException("Unable to delete note photos")
+            }
+        }
+    }
+
     override fun getNotes(): Flow<List<Note>> =
         dao.getAll().map { notes -> notes.map { it.toNote() } }
 
-    override suspend fun addNote(text: String, photoUri: String?, event: EventSummary?) {
+    override suspend fun addNote(text: String, photoUri: String?, event: EventSummary?) = writes.withLock {
         val note = NoteEntity(text = text, eventId = event?.id, eventTitle = event?.title)
         if (photoUri == null) {
             dao.insert(note)
-            return
+            return@withLock
         }
 
         withContext(Dispatchers.IO) {
