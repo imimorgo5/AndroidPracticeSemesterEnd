@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="note_add_photo">Добавить фото</string>
+    <string name="note_replace_photo">Заменить фото</string>
+    <string name="note_remove_photo">Убрать</string>
+    <string name="note_photo_description">Фото заметки</string>
+    <string name="note_photo_only">Фото</string>
+    <string name="note_saving">Сохранение…</string>
+    <string name="note_save_failed">Не удалось сохранить заметку. Попробуйте ещё раз.</string>
+</resources>
