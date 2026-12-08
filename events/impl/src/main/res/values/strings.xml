@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="event_reminder_action">Напомнить о событии</string>
+    <string name="event_reminder_time_title">Время напоминания</string>
+    <string name="event_reminder_edit_date">Изменить дату · %1$s</string>
+    <string name="event_reminder_select_date">Выбрать</string>
+    <string name="event_reminder_confirm">Запланировать</string>
+    <string name="event_reminder_channel">Напоминания о событиях</string>
+    <string name="event_reminder_scheduled">Уведомление запланировано</string>
+    <string name="event_reminder_past">Выбранное время уже прошло</string>
+    <string name="event_reminder_notifications_disabled">Разрешите уведомления о событиях в настройках приложения</string>
+    <string name="event_reminder_exact_alarm_permission">Разрешите точные напоминания, чтобы получить уведомление вовремя</string>
+    <string name="event_reminder_exact_alarm_disabled">Для уведомления нужен доступ к точным напоминаниям</string>
+    <string name="event_local_network_required">Для загрузки событий разрешите доступ к локальной сети.</string>
+    <string name="event_open_app_settings">Открыть настройки приложения</string>
+</resources>
