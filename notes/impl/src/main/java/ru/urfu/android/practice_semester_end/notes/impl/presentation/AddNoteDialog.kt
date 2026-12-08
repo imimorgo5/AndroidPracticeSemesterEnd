@@ -1,9 +1,13 @@
 package ru.urfu.android.practice_semester_end.notes.impl.presentation
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
+import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,12 +25,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import org.koin.androidx.compose.koinViewModel
+import ru.urfu.android.practice_semester_end.events.api.EventSummary
 import ru.urfu.android.practice_semester_end.notes.impl.R
 import ru.urfu.android.practice_semester_end.notes.impl.presentation.model.AddNoteViewState
 
@@ -35,8 +41,12 @@ fun AddNoteDialog(
     viewModel: AddNoteViewModel = koinViewModel(),
 ) {
     val state by viewModel.viewState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
     val photoPicker = rememberLauncherForActivityResult(PickVisualMedia()) { uri ->
         if (uri != null) viewModel.onPhotoChange(uri.toString())
+    }
+    val localNetworkPermission = rememberLauncherForActivityResult(RequestPermission()) { granted ->
+        if (granted) viewModel.loadEvents() else viewModel.onEventsUnavailable()
     }
 
     AddNoteDialog(
@@ -46,6 +56,16 @@ fun AddNoteDialog(
         onRemovePhoto = { viewModel.onPhotoChange(null) },
         onSaveClick = viewModel::onSaveClicked,
         onDismiss = viewModel::onBack,
+        onLoadEvents = {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN &&
+                context.checkSelfPermission(Manifest.permission.ACCESS_LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED
+            ) {
+                localNetworkPermission.launch(Manifest.permission.ACCESS_LOCAL_NETWORK)
+            } else {
+                viewModel.loadEvents()
+            }
+        },
+        onEventChange = viewModel::onEventChange,
     )
 }
 
@@ -57,6 +77,8 @@ fun AddNoteDialog(
     onRemovePhoto: () -> Unit = {},
     onSaveClick: () -> Unit = {},
     onDismiss: () -> Unit = {},
+    onLoadEvents: () -> Unit = {},
+    onEventChange: (EventSummary?) -> Unit = {},
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -73,6 +95,7 @@ fun AddNoteDialog(
                     enabled = !state.isSaving,
                     placeholder = { Text("Текст заметки") },
                 )
+                NoteEventPicker(state = state, onLoadEvents = onLoadEvents, onEventChange = onEventChange)
                 state.photoUri?.let { uri ->
                     AsyncImage(
                         model = Uri.parse(uri),

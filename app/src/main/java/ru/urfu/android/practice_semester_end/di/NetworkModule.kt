@@ -1,5 +1,6 @@
 package ru.urfu.android.practice_semester_end.di
 
+import com.chuckerteam.chucker.api.ChuckerCollector
 import com.chuckerteam.chucker.api.ChuckerInterceptor
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
@@ -21,7 +22,10 @@ val networkModule = module {
         HttpLoggingInterceptor().apply { level = HttpLoggingInterceptor.Level.BODY }
     }
     single {
-        ChuckerInterceptor.Builder(androidContext()).build()
+        val context = androidContext()
+        ChuckerInterceptor.Builder(context)
+            .collector(ChuckerCollector(context, showNotification = false))
+            .build()
     }
     single {
         OkHttpClient.Builder()

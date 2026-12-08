@@ -8,6 +8,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
+import ru.urfu.android.practice_semester_end.events.api.EventSummary
 import ru.urfu.android.practice_semester_end.notes.impl.data.local.NoteEntity
 import ru.urfu.android.practice_semester_end.notes.impl.data.local.NotesDao
 import ru.urfu.android.practice_semester_end.notes.impl.data.mapper.toNote
@@ -26,9 +27,10 @@ class NotesRepositoryImpl(
     override fun getNotes(): Flow<List<Note>> =
         dao.getAll().map { notes -> notes.map { it.toNote() } }
 
-    override suspend fun addNote(text: String, photoUri: String?) {
+    override suspend fun addNote(text: String, photoUri: String?, event: EventSummary?) {
+        val note = NoteEntity(text = text, eventId = event?.id, eventTitle = event?.title)
         if (photoUri == null) {
-            dao.insert(NoteEntity(text = text))
+            dao.insert(note)
             return
         }
 
@@ -44,7 +46,7 @@ class NotesRepositoryImpl(
 
                 ensureActive()
                 withContext(NonCancellable) {
-                    dao.insert(NoteEntity(text = text, photoPath = "$PHOTO_DIRECTORY/${photo.name}"))
+                    dao.insert(note.copy(photoPath = "$PHOTO_DIRECTORY/${photo.name}"))
                     inserted = true
                 }
             } finally {

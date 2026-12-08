@@ -25,6 +25,9 @@ fun NoteListItem(
     ListItem(
         modifier = modifier,
         headlineContent = { Text(note.text.ifBlank { stringResource(R.string.note_photo_only) }) },
+        supportingContent = note.event?.let { event ->
+            { Text(stringResource(R.string.note_linked_event, event.title)) }
+        },
         leadingContent = note.photoPath?.let { path ->
             {
                 AsyncImage(

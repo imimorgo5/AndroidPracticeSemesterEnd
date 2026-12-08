@@ -7,4 +7,10 @@
     <string name="note_photo_only">Фото</string>
     <string name="note_saving">Сохранение…</string>
     <string name="note_save_failed">Не удалось сохранить заметку. Попробуйте ещё раз.</string>
+    <string name="note_event_field">Событие (необязательно)</string>
+    <string name="note_without_event">Без события</string>
+    <string name="note_events_loading">Загрузка событий…</string>
+    <string name="note_events_empty">Нет доступных событий</string>
+    <string name="note_events_retry">Не удалось загрузить события. Повторить</string>
+    <string name="note_linked_event">Событие · %1$s</string>
 </resources>
