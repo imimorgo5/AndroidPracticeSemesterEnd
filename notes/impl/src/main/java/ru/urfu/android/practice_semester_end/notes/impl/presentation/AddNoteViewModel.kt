@@ -17,9 +17,10 @@ class AddNoteViewModel(
     private val navigator: Navigator,
     private val addNote: AddNoteUseCase,
     private val getEventSummaries: GetEventSummaries,
+    initialEvent: EventSummary?,
 ) : ViewModel() {
 
-    private val mutableState = MutableStateFlow(AddNoteViewState())
+    private val mutableState = MutableStateFlow(AddNoteViewState(event = initialEvent))
     val viewState = mutableState.asStateFlow()
 
     fun onTextChange(text: String) {

@@ -2,7 +2,6 @@ package ru.urfu.android.practice_semester_end.notes.impl.presentation
 
 import android.Manifest
 import android.content.pm.PackageManager
-import android.net.Uri
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -29,16 +28,20 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import org.koin.androidx.compose.koinViewModel
+import org.koin.core.parameter.parametersOf
 import ru.urfu.android.practice_semester_end.events.api.EventSummary
 import ru.urfu.android.practice_semester_end.notes.impl.R
 import ru.urfu.android.practice_semester_end.notes.impl.presentation.model.AddNoteViewState
+import ru.urfu.android.practice_semester_end.notes.impl.presentation.navigation.AddNoteRoute
 
 @Composable
 fun AddNoteDialog(
-    viewModel: AddNoteViewModel = koinViewModel(),
+    route: AddNoteRoute,
+    viewModel: AddNoteViewModel = koinViewModel(parameters = { parametersOf(route) }),
 ) {
     val state by viewModel.viewState.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -98,7 +101,7 @@ fun AddNoteDialog(
                 NoteEventPicker(state = state, onLoadEvents = onLoadEvents, onEventChange = onEventChange)
                 state.photoUri?.let { uri ->
                     AsyncImage(
-                        model = Uri.parse(uri),
+                        model = uri.toUri(),
                         contentDescription = stringResource(R.string.note_photo_description),
                         contentScale = ContentScale.Fit,
                         modifier = Modifier.fillMaxWidth().height(132.dp).clip(MaterialTheme.shapes.medium),

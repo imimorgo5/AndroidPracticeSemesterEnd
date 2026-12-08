@@ -1,9 +1,11 @@
 package ru.urfu.android.practice_semester_end.events.impl.presentation
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -19,12 +21,20 @@ private val eventTimeFormatter = DateTimeFormatter.ofLocalizedDateTime(FormatSty
 fun EventListItem(
     event: Event,
     onRemind: () -> Unit,
+    onAddNote: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     ListItem(
         modifier = modifier,
         headlineContent = { Text(event.title) },
-        supportingContent = { Text(event.details) },
+        supportingContent = {
+            Column {
+                Text(event.details)
+                TextButton(onClick = onAddNote) {
+                    Text(stringResource(R.string.event_add_note))
+                }
+            }
+        },
         overlineContent = event.time?.let { time -> { Text(time.format(eventTimeFormatter)) } },
         trailingContent = {
             IconButton(onClick = onRemind, enabled = event.time != null) {

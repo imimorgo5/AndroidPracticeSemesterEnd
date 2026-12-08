@@ -37,10 +37,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.androidx.compose.koinViewModel
+import ru.urfu.android.practice_semester_end.events.api.EventSummary
 import ru.urfu.android.practice_semester_end.events.impl.R
 
 @Composable
-fun EventsScreen() {
+fun EventsScreen(onAddNote: (EventSummary) -> Unit) {
     val context = LocalContext.current
     val permission = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN) {
         Manifest.permission.ACCESS_LOCAL_NETWORK
@@ -68,9 +69,9 @@ fun EventsScreen() {
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        ScreenTitle(title = "События")
+        ScreenTitle()
         if (canLoadEvents) {
-            EventList()
+            EventList(onAddNote = onAddNote)
         } else {
             Column(modifier = Modifier.padding(horizontal = 16.dp)) {
                 Text(stringResource(R.string.event_local_network_required))
@@ -87,6 +88,7 @@ fun EventsScreen() {
 
 @Composable
 private fun EventList(
+    onAddNote: (EventSummary) -> Unit,
     viewModel: EventsViewModel = koinViewModel(),
 ) {
     val events by viewModel.events.collectAsStateWithLifecycle()
@@ -95,7 +97,11 @@ private fun EventList(
 
     LazyColumn(modifier = Modifier.fillMaxSize()) {
         items(events, key = { it.id }) { event ->
-            EventListItem(event = event, onRemind = { reminderEventId = event.id })
+            EventListItem(
+                event = event,
+                onRemind = { reminderEventId = event.id },
+                onAddNote = { onAddNote(EventSummary(event.id, event.title)) },
+            )
         }
     }
 
@@ -116,13 +122,13 @@ private fun EventList(
 }
 
 @Composable
-private fun ScreenTitle(title: String) {
+private fun ScreenTitle() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .windowInsetsPadding(WindowInsets.statusBars)
             .padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
-        Text(text = title, style = MaterialTheme.typography.titleLarge)
+        Text(text = "События", style = MaterialTheme.typography.titleLarge)
     }
 }

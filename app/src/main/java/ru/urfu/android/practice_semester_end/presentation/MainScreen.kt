@@ -67,15 +67,15 @@ fun MainScreen(navigator: Navigator = koinInject()) {
                 ),
                 entryProvider = entryProvider {
                     entry<EventsRoute> {
-                        EventsScreen()
+                        EventsScreen(onAddNote = { event -> navigator.goTo(AddNoteRoute(event)) })
                     }
                     entry<NotesRoute> {
                         NotesScreen()
                     }
                     entry<AddNoteRoute>(
                         metadata = DialogSceneStrategy.dialog(),
-                    ) {
-                        AddNoteDialog()
+                    ) { route ->
+                        AddNoteDialog(route)
                     }
                 },
             )

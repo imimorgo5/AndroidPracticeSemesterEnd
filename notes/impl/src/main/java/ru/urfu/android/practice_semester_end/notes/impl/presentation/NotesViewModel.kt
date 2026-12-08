@@ -25,6 +25,6 @@ class NotesViewModel(
         )
 
     fun onAddClick() {
-        navigator.goTo(AddNoteRoute)
+        navigator.goTo(AddNoteRoute())
     }
 }

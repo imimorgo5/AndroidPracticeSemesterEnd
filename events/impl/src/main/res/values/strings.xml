@@ -13,4 +13,5 @@
     <string name="event_reminder_exact_alarm_disabled">Для уведомления нужен доступ к точным напоминаниям</string>
     <string name="event_local_network_required">Для загрузки событий разрешите доступ к локальной сети.</string>
     <string name="event_open_app_settings">Открыть настройки приложения</string>
+    <string name="event_add_note">Добавить заметку</string>
 </resources>

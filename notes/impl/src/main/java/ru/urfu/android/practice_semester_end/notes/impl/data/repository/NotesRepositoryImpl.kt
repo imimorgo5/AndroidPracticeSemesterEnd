@@ -1,7 +1,7 @@
 package ru.urfu.android.practice_semester_end.notes.impl.data.repository
 
 import android.content.Context
-import android.net.Uri
+import androidx.core.net.toUri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.ensureActive
@@ -39,7 +39,7 @@ class NotesRepositoryImpl(
             val photo = File.createTempFile("photo_", ".img", directory)
             var inserted = false
             try {
-                val input = context.contentResolver.openInputStream(Uri.parse(photoUri))
+                val input = context.contentResolver.openInputStream(photoUri.toUri())
                     ?: throw IOException("Unable to open the selected photo")
                 val copied = input.use { from -> photo.outputStream().use { to -> from.copyTo(to) } }
                 if (copied == 0L) throw IOException("The selected photo is empty")
